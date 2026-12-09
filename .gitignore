@@ -1,0 +1,5 @@
+out/
+.check-tmp1/
+.check-tmp2/
+BUILD-LOG.md
+node_modules/
