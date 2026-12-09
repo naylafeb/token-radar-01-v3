@@ -1,0 +1,46 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Radar-3: pre-token protocols ranked by fitted implied value</title>
+<link rel="stylesheet" href="app.css">
+</head>
+<body>
+<header>
+<h1>Radar-3</h1>
+<p class="sub">What a token would be worth if the protocol's record stayed as it is, and what a reader should do to farm it before one is issued. The board ranks pre-token protocols by an implied value the model fits from the snapshot itself — never by a fixed tier, never by a name. It does not predict whether or when any token is issued.</p>
+<p class="meta" id="meta"></p>
+</header>
+<main>
+<section id="kpis" aria-label="Key figures"></section>
+<section id="accounting" aria-label="Where the 758 protocols go"></section>
+<section id="validation" aria-label="Validation">
+<h2>Validation: what was tested, what was kept</h2>
+<p class="note">Every term is kept only if it improves <b>both</b> held-out tests — leave-one-out and walk-forward by listed date. The numbers below are the measured medians (× miss = 10<sup>median |log error|</sup>). The placebo is a control: a hash-parity feature that carries no signal, and it must fail.</p>
+<div id="terms"></div>
+<div id="odds"></div>
+<div id="calibration"></div>
+</section>
+<section id="boardsec" aria-label="The board">
+<h2>The board</h2>
+<div id="controls"></div>
+<div id="board"></div>
+</section>
+<section id="detail" aria-label="Protocol detail"></section>
+<section id="live" aria-label="Live tokens"></section>
+<section id="how" aria-label="How this radar works">
+<h2>How this radar works</h2>
+<p><b>Value.</b> The size curve is a Huber-robust log-log regression of traded comps' market cap on TVL, fitted on the snapshot's traded-token protocols (multiple trimmed to 0.01×–10×). A shrunk category effect is added from the fit's residuals. If-launches = 10<sup>a + b·log<sub>10</sub>(TVL) + category effect</sup>. Published implied value = if-launches × launch odds.</p>
+<p><b>Odds.</b> Launch odds are the peers' record, not a forecast: the shrunk share of dated peers whose age is within one year either side of this protocol's age (a two-year window) that record a token, category-matched when the cell holds at least five peers. The protocol itself is excluded from its own peer pool, so its own record never scores itself. One stated horizon: "records a token within 2 years of its age". The odds are a prevalence share among peers; they do not say this protocol will launch one.</p>
+<p><b>Uncertainty.</b> The P25–P75 and P10–P90 bands are conformal: the empirical quantiles of actual ÷ predicted on leave-one-out predictions, so their measured coverage is reported beside them. Rank ranges come from 200 bootstrap refits of the whole model on resampled protocol sets.</p>
+<p><b>Farm plans.</b> Nine steps per row, derived from the protocol's own record (category → action, first chain → venue and gas range, TVL → capital band, age → hold). Costs are gas (assumed per-chain ranges, check live) plus opportunity cost at a 4% benchmark. The scenario economics use a fixed base case — 15% planning chance, $500 illustrative reward — and the chance of any allocation is unknowable from this snapshot, so it is a range (0–30%), never a point estimate. Verdicts are judged on the $10,000 standard deposit, not on the plan's small capital: FARM means that deposit nets positive after the 4% T-bill benchmark and earns more than $25 per active hour; MARGINAL means it loses no more than $25 at that deposit; SKIP loses more. The $25/hour hurdle is stated here, not fitted. Rewards are not guaranteed.</p>
+<p><b>What the numbers are.</b> Observed data: TVL, seven-day change, listed date, category, chains, market cap where present. Model estimates: implied value, odds, bands, farm costs. Assumptions: the gas ranges, the 4% benchmark, the $25–$250 capital bands, the 30–60 day holds, the scenario reward values. Uncertain predictions: whether or when any protocol launches a token, and whether farming earns anything — never stated as fact.</p>
+<p><b>Score.</b> The composite score S = 0.25·odds + 0.25·value + 0.20·upside + 0.10·confidence + 0.10·feasibility + 0.10·risk, each component in [0, 1]. The published rank follows implied value (the gate requires it); S breaks ties and orders the page's default sort. Upside is the un-discounted launch value on the same log scale as value, so S does not double-count the odds.</p>
+</section>
+<section id="integrity" aria-label="Integrity"></section>
+</main>
+<script src="../data.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
